@@ -1,0 +1,34 @@
+{
+  "format": "7 UTC days in date order, 86400 BTCUSDT one-second closes each, little-endian uint32 cents",
+  "sha256": "02fe9676027930a9506178521021786f83d3886ef5d3cf8818c6d4c318866353",
+  "days": {
+    "2025-10-20": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-20.zip",
+      "sha256": "f8ab6f6dd76e267e1f0705778158697cf696a4975aeeb0586187fffa0853ca26"
+    },
+    "2025-10-21": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-21.zip",
+      "sha256": "94305486985b39d66817fbc8d0710058df392e34aeb44c0ba0dc4992e7588f1c"
+    },
+    "2025-10-22": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-22.zip",
+      "sha256": "fb247e803963c28261f4267750b2eeaa3cfa3acb043b14e460f3e98778264dea"
+    },
+    "2025-10-23": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-23.zip",
+      "sha256": "1e4e260b73292d5cdb3ab17faf84b03b5d0dfa85065cc1ff7540b9f417438920"
+    },
+    "2025-10-24": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-24.zip",
+      "sha256": "abc62da288278030f8525f1909249c01683aaf525dfd8bf88ea84d600a808edb"
+    },
+    "2025-10-25": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-25.zip",
+      "sha256": "8dbda09784d1778c210abc39e7f9158fc641d81dd72609d5236e40431871aa95"
+    },
+    "2025-10-26": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-26.zip",
+      "sha256": "c57c2b99e048bfff4f2c42e083212607b50db398275a2ff63cefb1bd4605a405"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/.cache/
+/target/
+/data/*.bin
+/data/pyth_*.csv.gz
+/dist/
+/node_modules/
+/test-results/
+__pycache__/
+.DS_Store

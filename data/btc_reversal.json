@@ -1,0 +1,230 @@
+{
+  "format": "56 UTC days in date order, 86400 BTCUSDT one-second closes each, little-endian uint32 cents",
+  "sha256": "600dea684289062c4fa72aff6a9223c26e0cabac38824106baf2314967f8d44b",
+  "days": {
+    "2025-11-24": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-24.zip",
+      "sha256": "ca28c94a561b3bd11f2c3b76f151e8dad42bb36f4a46b70a32b7e19b40dce78c"
+    },
+    "2025-11-25": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-25.zip",
+      "sha256": "60c4af891dd7ac23b0d523a151077004bb21388c8cc8248cec8f86d4e3dd53c1"
+    },
+    "2025-11-26": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-26.zip",
+      "sha256": "239374668deae916eaf928ada976d497157f7b886c218b6c703f46ef19ee7da1"
+    },
+    "2025-11-27": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-27.zip",
+      "sha256": "d874e3a4ddbeb7abf74336291a15b51e53405b18851c28a546ade0cb0030028d"
+    },
+    "2025-11-28": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-28.zip",
+      "sha256": "82730e9298167d377463abfff4c8d1092f7b17b29d6a55aecd25e8f648368667"
+    },
+    "2025-11-29": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-29.zip",
+      "sha256": "9943874ddd0bbd18f1eb4880c0268d40931157bda27bafa586418e622ef5c7f1"
+    },
+    "2025-11-30": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-30.zip",
+      "sha256": "ebff8da03f1353a9751d5059e8f7d51110f0949c86d91450ab16e54b69225532"
+    },
+    "2025-12-01": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-01.zip",
+      "sha256": "ed7a3ca29ce4f34615b5d946bbb2c7ff4832a6e2aa72eb0a2594cbe22e9e6774"
+    },
+    "2025-12-02": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-02.zip",
+      "sha256": "659fc217cc092a43f1c635cc6d6803533c2e4607466e85dee1f515a5cf4b11e1"
+    },
+    "2025-12-03": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-03.zip",
+      "sha256": "d2460ccbaf987d83939be3547c2aae48119e391ba9b6943cfee1f7514ce9ae5d"
+    },
+    "2025-12-04": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-04.zip",
+      "sha256": "72c01583ef4cbf3d86f87b4222a04542174e8a8cfe3e9afc46d7a2454f6fe724"
+    },
+    "2025-12-05": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-05.zip",
+      "sha256": "2f3d486ed164962045273e68251faf214e4f5bf94518abf8a8941422857ab95e"
+    },
+    "2025-12-06": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-06.zip",
+      "sha256": "004d74cd14cb35728e17814e8768325cb3fdf5fccc975f7fca2ab2643b79919f"
+    },
+    "2025-12-07": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-07.zip",
+      "sha256": "d042a121563fe1ff142647a86c9744126cbe96ac67ba2d63ab0d574ec9883631"
+    },
+    "2025-12-08": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-08.zip",
+      "sha256": "c73d59515380e4706091249f230deed77cbb751894706204092c7345930836b4"
+    },
+    "2025-12-09": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-09.zip",
+      "sha256": "ba95ea8b9cffd135d13a8c762964e1d7d4dfb8b0419fa4cb56c6aee7817cd6ee"
+    },
+    "2025-12-10": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-10.zip",
+      "sha256": "9967563018e49f7967a118cf1449f4c0a3911877c638be3b000609ded0a962f8"
+    },
+    "2025-12-11": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-11.zip",
+      "sha256": "5a9184a1d5635f38486224ff4c0a528034bb171791bde49a194da396c0d947a2"
+    },
+    "2025-12-12": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-12.zip",
+      "sha256": "84f4650625de93c9e123ba9c74c0e6926ec157a8895fdfd7193d9677e6e5c74e"
+    },
+    "2025-12-13": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-13.zip",
+      "sha256": "c7d8142d5e5136b684ab0c7554c9c42331bbd24dc9ede440a3553525c9cd8973"
+    },
+    "2025-12-14": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-14.zip",
+      "sha256": "c6734fb23d5b3aac9657c0a3565bcc74b8bc59d0077c85d7ac40bed85b94f78b"
+    },
+    "2025-12-15": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-15.zip",
+      "sha256": "650a5be5d8f5f8175e7fe8383da128bf4fa0d81e5fb3564f36b66e65ff13deeb"
+    },
+    "2025-12-16": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-16.zip",
+      "sha256": "b82826b5d8c8da11603a27f5be92ea747a73063382e9f041763a8e700ea252d4"
+    },
+    "2025-12-17": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-17.zip",
+      "sha256": "831efb852a9ae2056e2acca928f3122de0fc5848bbeab60c99ef28d1be5ffad4"
+    },
+    "2025-12-18": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-18.zip",
+      "sha256": "2d35f4bce2a148d5899246ded40c2c19abd1896bf1384164dd2321f6d55e4a81"
+    },
+    "2025-12-19": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-19.zip",
+      "sha256": "cb1e2a52dde16bc6b64c719eea99272239f8f6dbe0b9415db39104c0c9cf6990"
+    },
+    "2025-12-20": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-20.zip",
+      "sha256": "8903dab4ba782bffb3e500ffdb59ba6b6400a11a43f7cf7a7ee1fd716bbad542"
+    },
+    "2025-12-21": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-21.zip",
+      "sha256": "a4c511cbe406ee9244a1c8fedbc493283a774bf27ee8ba5a7c8a5d9574f0178c"
+    },
+    "2025-12-22": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-22.zip",
+      "sha256": "ab573ad3ad1fe5b2bea7177f1cb76c2ed4b095442c17da04f14c01f6594c9fa9"
+    },
+    "2025-12-23": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-23.zip",
+      "sha256": "afb289908c3823c188318a235b3ae8b796beb23ecd2701d9122fb619ff010a87"
+    },
+    "2025-12-24": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-24.zip",
+      "sha256": "2cb13d1066d170f7773906729dd1a042395ada2a7486ce5c7ae97e88cfb08ee0"
+    },
+    "2025-12-25": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-25.zip",
+      "sha256": "c78ad47877e405ea83609d3bb03641d7ef1f6e0813cd388cba294bf70cf10f83"
+    },
+    "2025-12-26": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-26.zip",
+      "sha256": "d1ae34086fc148c2614cb64c6c4c73be67ad37e66293e2fd057b850affe87d2c"
+    },
+    "2025-12-27": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-27.zip",
+      "sha256": "cf7fc169242bbb61a117c83a632e3c44a9bc3c921b65a900af119573f6efd130"
+    },
+    "2025-12-28": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-28.zip",
+      "sha256": "8ccf7ab692f63eb2733c831e924c14c510215144837ba891f455365b36ecc266"
+    },
+    "2025-12-29": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-29.zip",
+      "sha256": "441e5d62e24d4f867367db589788284b0ebbae5d579e240f807ff35a47175999"
+    },
+    "2025-12-30": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-30.zip",
+      "sha256": "313c90da46aedf99a6b1ff51319693456cca483c153962fe8b8051925b92fba4"
+    },
+    "2025-12-31": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-12-31.zip",
+      "sha256": "b37441cff7e651c5795a713bec064912aad06b646d1aee2da9a73f3eb645ed73"
+    },
+    "2026-01-01": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-01.zip",
+      "sha256": "77fad0ee670923b0d7199396ae6fbf4a120bd647c30f6749a0dc7c48aae17953"
+    },
+    "2026-01-02": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-02.zip",
+      "sha256": "99c1e937156f068719c55e0eee2a035f5a70f98885eff058cfe8b7534864a902"
+    },
+    "2026-01-03": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-03.zip",
+      "sha256": "a568e755d94dc93b538ed96a3a7a848b6067cf9b20d5d8d460f507d8e079fe2b"
+    },
+    "2026-01-04": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-04.zip",
+      "sha256": "d13d604e672be824574f995834c4b04b326ea293dd253863a9cc3ef78becb646"
+    },
+    "2026-01-05": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-05.zip",
+      "sha256": "c371dd3ce5b06b0f5e27092b0019bdf1bba1d7232911ef9b203cf240bbe5dbb4"
+    },
+    "2026-01-06": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-06.zip",
+      "sha256": "5afd2dc842883021e4a1daf66405c938b518346a78df79718098172e5c1e30db"
+    },
+    "2026-01-07": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-07.zip",
+      "sha256": "c93bd7495ce4b3cab61f09660ccf2bc2cbde5ccedcfe8e52fa3642a051b7821e"
+    },
+    "2026-01-08": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-08.zip",
+      "sha256": "688bbc217a2c0d033fa7c5c79b2c41bd609dfa99daad02448cd36ce73dba541b"
+    },
+    "2026-01-09": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-09.zip",
+      "sha256": "f8479a4d8556a74b94ce4fe78661533ed3c78a9fbaa3fdce79b606e04a540d8c"
+    },
+    "2026-01-10": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-10.zip",
+      "sha256": "ebb0103dad639c75a83c892108c0d3b4592b3533efd5cc4a0004c6eb881cf475"
+    },
+    "2026-01-11": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-11.zip",
+      "sha256": "0f2790b65af11c31215377e87a970c03fc24297f83ce68fc16f4f511821c9351"
+    },
+    "2026-01-12": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-12.zip",
+      "sha256": "01ca086ec42042b2fd49f60fbe4ab45650aa395ea284a4fe036ba07d8d890989"
+    },
+    "2026-01-13": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-13.zip",
+      "sha256": "0b63bfece149bafec08414fe6a4eaa1fe1a2cf4748e65ece3e3ae6dcccb534b3"
+    },
+    "2026-01-14": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-14.zip",
+      "sha256": "1b49df1ac1078e1e4fa541dded97e6595232592b55f4ccc25ac7dd569508f343"
+    },
+    "2026-01-15": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-15.zip",
+      "sha256": "11f399ff16d4fd5243c1727032c11fbba421d92dcb0d212d09ffdc9b31be0a67"
+    },
+    "2026-01-16": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-16.zip",
+      "sha256": "39ca3062b3d5d220c794b48b23e575ce1435657c784eb987653b41092f1d8a8f"
+    },
+    "2026-01-17": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-17.zip",
+      "sha256": "8b99571e506801c8754fcaf31e1c17d02f627a128b2a3c98031768d090098821"
+    },
+    "2026-01-18": {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01-18.zip",
+      "sha256": "2543f212c0fb44ca6c0d60bff4b9c4496118a4857d7bf7b6c62ea93a482affa2"
+    }
+  }
+}

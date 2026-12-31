@@ -1,0 +1,98 @@
+[
+	{
+		"published": 1765124317,
+		"btcPublished": 1765124254,
+		"ethTx": "0x73814612522b17c0e976228b65113f0287bc833844b88b2bad1f17ad407b2ad5",
+		"btcTx": "0x3f353e322d52a719a4b7b4f055f059cec2cfb2c47bcfd0bffdf06901d8455f94",
+		"ticks": [
+			301773164301,
+			302041250003,
+			8927050006250,
+			8942410416593
+		],
+		"earlierETH": 301028372636,
+		"direct": 0.269005,
+		"history": 0.778165,
+		"label": 1
+	},
+	{
+		"published": 1765553993,
+		"btcPublished": 1765553926,
+		"ethTx": "0x071f785d8f834dafa8dd8f4a518dc738c9cf8265a62e9c1ab3f13b28b27dbaca",
+		"btcTx": "0x7edca88bcd0b7e8e7b3506027ab36298244dc14305f7c7c260923c4ec63070ac",
+		"ticks": [
+			312575000000,
+			312435000000,
+			9058527000000,
+			9068658679760
+		],
+		"earlierETH": 312131452664,
+		"direct": 0.528015,
+		"history": 0.042643,
+		"label": 0
+	},
+	{
+		"published": 1765117523,
+		"btcPublished": 1765117517,
+		"ethTx": "0x1758350424b6e793616ebdf15660f176b8a93aff2f8d7cc1cd41465f8f390973",
+		"btcTx": "0xc21f6f60eea8492029be688ef51edfa7cb59faf4c7d1950232f04b547afbf0d4",
+		"ticks": [
+			294164395241,
+			293361668113,
+			8817623756286,
+			8814114047475
+		],
+		"earlierETH": 294951515795,
+		"direct": 0.254421,
+		"history": 0.661586,
+		"label": 0
+	},
+	{
+		"published": 1765986732,
+		"btcPublished": 1765986714,
+		"ethTx": "0x925badd12d626ef270f8e1bdaf83ebd326d6f824df3c94af3caa39f8adec87c6",
+		"btcTx": "0xa3f443f94ab633644d396015f61278539e2c57845ee3ff090ea1b800e6425cc7",
+		"ticks": [
+			290995999990,
+			290742853779,
+			8782038066983,
+			8762459791666
+		],
+		"earlierETH": 291661000000,
+		"direct": 0.362606,
+		"history": 0.771557,
+		"label": 1
+	},
+	{
+		"published": 1765553416,
+		"btcPublished": 1765553397,
+		"ethTx": "0x6b98cd5883fd729d77114e1427cde0e1ec78b379a96ad735eda2964ebc2d39aa",
+		"btcTx": "0xb8570a71c50e45ac005bdb2fdf935cbb2f652e4e8cc046dfcb54b3735d00be35",
+		"ticks": [
+			315347423789,
+			316130799293,
+			9085691500000,
+			9091257373329
+		],
+		"earlierETH": 315373057249,
+		"direct": 0.147913,
+		"history": 0.042156,
+		"label": 0
+	},
+	{
+		"published": 1764949968,
+		"btcPublished": 1764949894,
+		"ethTx": "0x2d540b1a4ce060fbeed14ff7e73643e88e9d4abfa4877531e1d691af68cdebe9",
+		"btcTx": "0x6f10e437f1cadc4b40e426c5ebfc11440719fb422ffc8e5028691029eaa2afcf",
+		"ticks": [
+			311827028812,
+			311478681142,
+			9104650196870,
+			9073944382319
+		],
+		"earlierETH": 312112756887,
+		"direct": 0.339521,
+		"history": 0.711698,
+		"label": 1
+	}
+]

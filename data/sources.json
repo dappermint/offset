@@ -1,0 +1,83 @@
+{
+  "format": "one row per UTC second, three little-endian uint32 closes in 0.01 USDT",
+  "columns": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "rows": 86400,
+  "days": {
+    "2025-10-10": {
+      "inputs": [
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-10.zip",
+          "sha256": "50b83589d0a44e262c34ee018e7b4d962578524b89ce5635e53b58e3c2bf61f5"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1s/ETHUSDT-1s-2025-10-10.zip",
+          "sha256": "f51c3d8bead64df49ba7247d750c68c56974ec324b47b6b7d8788fcf4d984002"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1s/SOLUSDT-1s-2025-10-10.zip",
+          "sha256": "27428afd537a277ce362ec64de8997e00bf5d8a1e5bc1d052c8cfc69feae2fc6"
+        }
+      ],
+      "file": "2025-10-10.bin",
+      "sha256": "00be19d503cfee70e5deb1261b1a22af067340c8ad60fad360b2a4b6e48f77aa"
+    },
+    "2025-10-03": {
+      "inputs": [
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-03.zip",
+          "sha256": "865e8bdf09b4a55fc21d1920b26cc307121ee7ba7334ab3cbe704cee76b1c75b"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1s/ETHUSDT-1s-2025-10-03.zip",
+          "sha256": "711df32298a015bd5e2d1f0eaeeb083f153bf9d3a885d3b7f66d6a084f92cd3b"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1s/SOLUSDT-1s-2025-10-03.zip",
+          "sha256": "59768a060078b4939036fc1d3390f2bc7d46c2f363b22c8de43189708cf14955"
+        }
+      ],
+      "file": "2025-10-03.bin",
+      "sha256": "f51434c7f3b54697c6b08c5871bd812b265911683a3f7b0fd386fb86301bd062"
+    },
+    "2025-10-11": {
+      "inputs": [
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-11.zip",
+          "sha256": "60703945ca1e49f9e5910352bad806dfa9ff7b97be12e04edc55fdf511d98f13"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1s/ETHUSDT-1s-2025-10-11.zip",
+          "sha256": "c0fccaa20f10eaabb26f4e166fa6587776121038e05f7c7683d3360081ff16b3"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1s/SOLUSDT-1s-2025-10-11.zip",
+          "sha256": "f338514f32c2381fea814c5a67681fd745f3735a5df4988b4974a6e694c58423"
+        }
+      ],
+      "file": "2025-10-11.bin",
+      "sha256": "172417ef1ad5ffe850d6d9efd0fafd1136e9e090d7fdf4856a7f038744826d3f"
+    },
+    "2025-10-17": {
+      "inputs": [
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10-17.zip",
+          "sha256": "4a0ef33fc39a04d5f377c6e04a2132ce48b9869ff3001c7467a83706fa0ec424"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1s/ETHUSDT-1s-2025-10-17.zip",
+          "sha256": "ee710cd5f8cb9a180f3f9afe1caadea09e5856c389a60016a480df84153f68c0"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1s/SOLUSDT-1s-2025-10-17.zip",
+          "sha256": "c2ff9faf9a2743debfb76d26f9d3bdd79ebd6381bea72b5be95800e115d4895f"
+        }
+      ],
+      "file": "2025-10-17.bin",
+      "sha256": "2d64b71556c329923905d1876f08949fab14b309d3dbcc5c07c956f21032c93a"
+    }
+  }
+}

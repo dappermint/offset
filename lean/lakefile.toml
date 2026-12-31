@@ -1,0 +1,10 @@
+name = "offset"
+version = "0.1.0"
+defaultTargets = ["Offset", "replay"]
+
+[[lean_lib]]
+name = "Offset"
+
+[[lean_exe]]
+name = "replay"
+root = "Main"

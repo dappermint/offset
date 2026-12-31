@@ -1,0 +1,45 @@
+name: Check Offset
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Reject proof placeholders
+        run: |
+          if grep -nwE 'sorry|sorryAx|admit' -- ./*.lean; then exit 1; fi
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+          build-args: "--wfail"
+          use-github-cache: "false"
+      - name: Check historical labels
+        run: lake exe replay examples.tsv
+
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Check the example data and Python tests
+        run: |
+          python -m pip install sympy==1.14.0
+          python tools/replay_examples.py --check
+          cd research
+          python -m unittest test_exact_delay test_oracle_selection test_reversal \
+            test_conditional.ConditionalTest.test_past_only \
+            test_conditional.ConditionalTest.test_exact_second_or_no_label \
+            test_conditional.ConditionalTest.test_warmup_and_rolling_volatility \
+            test_conditional.ConditionalTest.test_loss_and_tied_scores
+      - name: Check the Rust engine and delay bounds
+        run: cargo test --locked --lib --test delay

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta id="snapshot" name="offset-case" content="">
+<title>Offset — market replay lab</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><svg viewBox="0 0 40 34" width="38" height="33" aria-hidden="true"><path d="M1 24h9L18 5h17" stroke="var(--blue)" fill="none" stroke-width="6"/><path d="M5 30h17l8-19h9" stroke="var(--orange)" fill="none" stroke-width="6"/></svg>Offset</div>
+  <span class="brand-sub">Market replay lab</span>
+  <div class="spacer"></div>
+  <button class="plain" id="notes">Research notes</button>
+  <button class="plain" id="save" disabled>Save case</button>
+  <button class="btn" id="export" disabled><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Export CSV</button>
+</div></header>
+<main class="wrap">
+  <form id="form">
+    <div class="form-top">
+      <label for="expr">Market formula</label>
+      <div class="shortcut">
+        <button type="button" data-preset="ETH / BTC">ETH / BTC</button>
+        <button type="button" data-preset="SOL / BTC">SOL / BTC</button>
+        <button type="button" data-preset="ETH + 0.03 * BTC">Basket</button>
+        <button type="button" data-preset="ETH / (BTC - 103000)">Near a pole</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="expression">
+        <div class="entry"><input id="expr" value="ETH / BTC" required maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="help"><button id="run" type="submit" aria-label="Run replay">Run <span>↵</span></button></div>
+        <small id="help">Use BTC, ETH, SOL and + − × ÷ ( )</small>
+      </div>
+      <div class="inputs">
+        <label>Session<select id="date">
+          <option value="2025-10-03">3 Oct 2025</option><option value="2025-10-10" selected>10 Oct 2025</option><option value="2025-10-11">11 Oct 2025</option><option value="2025-10-17">17 Oct 2025</option>
+        </select></label>
+        <label>Fault<select id="mode"><option value="0">Late update</option><option value="1">Freeze</option><option value="2">Bad tick</option></select></label>
+        <label>Feed<select id="leg"><option>BTC</option><option>ETH</option><option>SOL</option></select></label>
+        <label><span id="amount-label">Delay (s)</span><input id="amount" type="number" value="1" min="1" max="86399" step="1" required></label>
+        <label id="start-field" hidden>Start (UTC)<input type="time" step="1" required id="start" value="21:20:16" min="00:00:01"></label>
+      </div>
+    </div>
+    <div class="error" role="alert" id="error" hidden></div>
+  </form>
+  <div id="loading" role="status">Loading the local replay…</div>
+  <div id="results" hidden>
+    <section id="age-panel" aria-labelledby="age-heading">
+      <div class="row"><h2 id="age-heading">Maximum oracle age</h2><span id="age-time" class="mono"></span></div>
+      <div id="age-model">
+        <div id="age-controls">
+          <label>Price budget <span>log bp</span><input id="budget" type="number" min="0.000001" max="10000" step="any" value="50" required></label>
+          <label>Move cap <span>log bp/s</span><input id="speed" type="number" min="0" max="1000" step="any" value="10" required></label>
+          <label>Initial error <span>log bp</span><input id="initial" type="number" min="0" max="10000" step="any" value="0" required></label>
+          <label>Ageing inputs<select id="scope"><option value="0" id="one-feed">BTC only</option><option value="1">All feeds</option></select></label>
+          <label>Protect<select id="protect"><option value="0">Price</option><option value="2">Price + direction</option></select></label>
+        </div>
+        <p id="age-error" role="alert" hidden></p>
+        <div id="age-output">
+          <div class="age-grid">
+            <div class="age-main">
+              <div id="age-name" class="eyebrow"></div>
+              <strong id="age-value"></strong>
+              <p id="age-summary"></p>
+            </div>
+            <div id="age-bars" aria-label="Limits for other formulas at the same snapshot"></div>
+          </div>
+          <p id="age-verification"></p>
+          <details id="age-method">
+            <summary>Assumptions and numerical bounds</summary>
+            <p id="age-proof"></p>
+            <p id="age-reason"></p>
+            <p>The assumed maximum absolute log move is the initial error plus the move cap times age. One log bp is 0.0001 in natural log units. We keep the current formula quote fixed. The speed cap is an example, not a measured guarantee.</p>
+            <p>With one ageing input, the other feeds are exact. With all feeds, each price may move independently within the same envelope. The limit is a total common age at this snapshot. Recompute it when any observation changes. The direction option also requires a strict move of the same sign relative to the chart’s reference quote, assumed known.</p>
+            <p>We search up to 300 seconds. Bounds use outward rounding, check all original divisions and tighten eligible formulas at box corners. A wide or open bracket means the numerical test did not locate the exact cutoff. The separate direction check below uses a fixed percentage range.</p>
+          </details>
+        </div>
+      </div>
+      <p id="age-unavailable" hidden>A bad tick changes a value directly. Choose a late update or freeze to model age.</p>
+    </section>
+    <section class="workbench">
+      <div class="plot">
+        <div class="plot-head">
+          <div class="timing"><span id="when"></span><span class="pill" id="badge"></span></div>
+          <div class="arrows"><button id="prev" aria-label="Previous second" title="Previous second">←</button><button id="next" aria-label="Next second" title="Next second">→</button></div>
+        </div>
+        <div class="values">
+          <div class="matched"><span class="key">Matched</span><strong id="actual"></strong></div>
+          <div class="sim"><span class="key" id="series-name">BTC delayed</span><strong id="simulated"></strong></div>
+          <div><span class="key">Gap</span><strong id="gap"></strong></div>
+        </div>
+        <div class="chart-wrap"><svg id="chart" role="img" aria-label="Matched and simulated price changes near the selected second"></svg><div id="hover" hidden></div></div>
+        <div class="zoom"><span id="baseline"></span><div id="scale"><button data-scale="10" class="active">20s</button><button data-scale="30">1m</button><button data-scale="150">5m</button></div></div>
+        <div class="tape-title"><span>Full session · UTC</span><span id="tape-label">Largest absolute moves</span></div>
+        <canvas id="timeline" height="56" aria-label="Select a time from the day’s one-second moves"></canvas>
+        <div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      </div>
+      <div class="events">
+        <div class="event-head">
+          <div class="row"><h2>Direction flips</h2><label class="min">Move ≥ <select id="cut" aria-label="Minimum matched move"><option value="0">0%</option><option value="0.1">0.1%</option><option value="0.25">0.25%</option><option value="0.5" selected>0.5%</option><option value="1">1%</option></select></label></div>
+          <div class="total"><strong id="count"></strong><span id="of"></span></div>
+          <div id="comparison"></div>
+        </div>
+        <div class="row filter"><select id="filter" aria-label="Show events"><option value="flips">Flips</option><option value="large">Qualifying moves</option><option value="all">All trials</option><option value="unsafe">Invalid quotes</option></select><span id="sort">By largest gap</span></div>
+        <div class="labels"><span>Time UTC</span><span>Matched</span><span>Simulated</span></div>
+        <div id="rows" role="group" aria-label="Replay events"></div>
+        <div class="pager"><span id="page"></span><div class="arrows"><button id="back" aria-label="Previous page">‹</button><button id="more" aria-label="Next page">›</button></div></div>
+      </div>
+    </section>
+    <div class="context"><span id="explain"></span><span id="invalid"></span></div>
+    <section class="audit">
+      <div class="row audit-head"><h2>Can we trust the direction?</h2><label class="band" for="radius">Assumed feed error ± <input id="radius" type="number" value="0.1" min="0" max="100" step="any"> %</label></div>
+      <div class="audit-body">
+        <div class="box"><div class="eyebrow" id="observation"></div><div class="reading" id="bounds"></div><p id="check"></p></div>
+        <div class="box"><div class="eyebrow">Possible market move</div><div class="reading" id="interval"></div><p id="verdict"></p></div>
+        <div class="box"><div class="eyebrow">Local sensitivity</div><div class="reading" id="sensitivity"></div><p id="meaning"></p></div>
+      </div>
+      <p id="certificate"></p>
+      <div class="coverage">
+        <h3>When did the assumption fail?</h3>
+        <div class="testline"><span>All trials</span><div><i id="overall-bar"></i></div><strong id="overall"></strong></div>
+        <div class="testline"><span>Definite directions</span><div><i id="calls-bar"></i></div><strong id="conditional"></strong></div>
+        <p id="accuracy"></p>
+      </div>
+    </section>
+    <section class="compare">
+      <div class="row"><h2>Same second, different formulas</h2><span class="mono" id="compare-time"></span></div>
+      <div class="scroll"><table><thead><tr><th>Market formula</th><th>Matched</th><th>Simulated</th><th>Direction under assumed error</th></tr></thead><tbody id="alternatives"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span>Offset · Independent research on abstract markets</span><span>Binance spot closes · Simulated faults · Runs offline</span></footer>
+<dialog id="dialog" aria-labelledby="notes-title">
+  <div class="dialog-top"><h2 id="notes-title">Research notes</h2><button id="close" aria-label="Close research notes">×</button></div>
+  <article>
+    <h3>Does the formula change what a late price means?</h3>
+    <p><a href="https://www.derpetual.com/writings/beyond-perps-abstract-futures">Derpetual’s public model</a> combines numerical feeds using arithmetic. Offset asks what happens if some inputs update before others. It uses <a href="https://github.com/binance/binance-public-data#klines">Binance spot one-second closes</a> for BTC, ETH and SOL in USDT. Times label the start of each UTC candle. A matched candle is only a reference. It does not establish simultaneous trades or measure an oracle delay.</p>
+    <h3>How old can a price be?</h3>
+    <p>For ETH/BTC, a one-sided BTC error of 10 log basis points causes the same absolute log error in the ratio. With a 50 log bp budget, a move cap of 10 log bp per second and no initial error, the maximum age is 5 seconds. If both feeds age independently, the limit is 2.5 seconds. In a positive basket the stale component’s weight sets the sensitivity.</p>
+    <p>The limit assumes a bound on price movement. It is not an observed oracle latency. In the 10 October replay, even a one-second BTC delay would have put ETH/BTC over the 50 log bp budget 49 times across 86,340 trials, all outside the assumed move cap. Each trial used the same daily window starting one minute after midnight.</p>
+    <h3>One input changes the answer</h3>
+    <p>On 10 October 2025 there were 171 ETH/BTC moves of at least 0.5% in magnitude. Simulating a missed BTC update reversed 10 signs. Missing ETH reversed 54 others. With a 0.1% floor on the simulated move, those counts fall to 6 and 31. No ETH/BTC move reached 0.5% on 3, 11 or 17 October. This stress session cannot tell us the frequency of live faults.</p>
+    <p>If A rises by a fraction <i>a</i> and B by <i>b</i>, A/B moves by <b>(a − b) / (1 + b)</b>. Holding B back displays <i>a</i>. If both rise and B rises faster, the apparent rise is a fall. A positive basket needs opposing input moves for this to happen.</p>
+    <h3>Check the assumption when it matters</h3>
+    <p>Take the last BTC price and allow it to move 0.1% either way while ETH updates. We only report a direction if every possible ratio in that range agrees. Across 86,399 transitions on 10 October the actual BTC close fell outside the range 1,020 times (1.18%). Among the 1,890 calls it fell outside 596 times (31.53%). That left 142 wrong signs. An assumption that usually holds can fail just when we act on it.</p>
+    <p>Try a 4% interval at 21:20:16. ETH/BTC no longer has a definite direction, while ETH + 0.003 × BTC still rises throughout the interval.</p>
+    <h3>How the replay works</h3>
+    <p><b>Late update</b> substitutes the close from the chosen number of seconds ago at one instant. <b>Bad tick</b> multiplies the current input by 1 + shock / 100. Each second is a fresh trial compared with the preceding matched second. On the chart just the selected second is changed. The data before midnight are unavailable.</p>
+    <p><b>Freeze</b> holds one feed at the last pre-outage close for the chosen duration, stopping at midnight. Each outage second uses the last pre-outage matched market value as its baseline. All other feeds follow the tape.</p>
+    <p>The gap measures the absolute difference in percentage points. A flip requires strictly opposite moves and a matched move reaching the selected threshold. Only finite positive market prices enter return statistics. Moves within 10⁻¹² percentage points of a threshold count towards it to allow for rounding. Repeated inputs evaluate at one shared price. The browser uses double precision so tiny changes around zero can be sensitive to rounding.</p>
+    <h3>Withhold a direction if the range crosses zero</h3>
+    <p>Assume the affected input is within the stated percentage of its simulated value. Keep other inputs fixed. Evaluate the formula over this interval with outward rounding. If the entire return range is positive or negative, the sign follows under that assumption. A failed assumption cancels the guarantee. Repeating a variable can widen the range. A divisor interval containing zero is inconclusive.</p>
+    <p>For a positive price range [L, U], the geometric mean √(LU) minimises the worst absolute log error over the interval. Its worst error is ½ log(U/L). This is a measure of uncertainty, not an executable price. Local sensitivity is the signed elasticity of the formula at the simulated price. It describes small changes only.</p>
+    <p><b>Save case</b> downloads an offline copy with the current formula, scenario and selected second. <b>Export CSV</b> includes every trial, even those below the filter. Nothing is uploaded.</p>
+    <p>Offset does not reproduce Derpetual’s oracle, funding, leverage, liquidity or settlement rules. All failures here are injected into public data. No wallet or connection to an exchange is involved.</p>
+  </article>
+</dialog>
+<script id="tapes" type="application/json">@@TAPES@@</script>
+<script id="engine" type="application/octet-stream">@@WASM@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "training_sha256": "45e1ff738bbbe6f310a00ed2e4985fca6b105949c8867c5f3074db778bbd9f21",
+  "matched": 2984,
+  "window": 8,
+  "quantile": 0.95,
+  "features": [
+    "constant",
+    "sqrt_btc_gap",
+    "sqrt_eth_gap",
+    "volatility_scaled",
+    "eth_bp",
+    "overlap_bp"
+  ],
+  "coefficients": {
+    "age": [
+      3.9998131312,
+      0.9999930966
+    ],
+    "control": [
+      1.9832680408,
+      0.2275593509,
+      0.0,
+      1.5018106742
+    ],
+    "conditional": [
+      0.8388869167,
+      0.2698337539,
+      0.0,
+      1.1245936716,
+      0.0067193056,
+      0.6524543696
+    ]
+  }
+}
